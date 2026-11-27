@@ -1,0 +1,400 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Counterexamples to Banic and Elezovic's cyclic-dispersion monotonicities},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Cyclic multinomial total variation; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Counterexamples to Bani\'c and Elezovi\'c's\\cyclic-dispersion monotonicities}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{26 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The two monotonicities proposed in Remark~3.12 of Bani\'c and Elezovi\'c's
+\emph{Discrete total variation under the multinomial, Part~5}
+(arXiv:2611.14735v1, p.~15) fail, as exact occupancy counts show.
+The earliest failures in draw count occur at two draws for bin-count
+monotonicity and at three to four draws for sample-size monotonicity.
+We give the complete two-, three- and four-draw profiles; both the two-
+and four-draw profiles have their unique maximum at four bins, answering
+the mode-free question in Remark~3.13 negatively. For every fixed number
+$N\geq2$ of draws, the variance per draw is a polynomial in $1/n$ for
+$n\geq4$, with first terms $4(N-1)/n-4(N-1)(3N-4)/n^2$; hence it is
+strictly decreasing for all sufficiently large bin counts.
+\end{abstract}
+
+\section{The questions and the count law}
+For integers $n\geq3$ and $N\geq1$, let $X=(X_1,\ldots,X_n)$ count $N$
+independent uniform draws from $n$ bins. Put $X_{n+1}=X_1$ and use the
+source's cyclic statistic and normalization:
+\[
+ d^c(X)=\sum_{i=1}^n|X_{i+1}-X_i|,\qquad
+ v(n,N)=\frac{\operatorname{Var}(d^c(X))}{N},\qquad
+ \sigma_c(n,N)=\sqrt{v(n,N)}.
+\]
+The two suggested global inequalities in \cite[Remark~3.12]{BE} are
+\begin{equation}\label{eq:questions}
+ \sigma_c(n+1,N)\leq\sigma_c(n,N),\qquad
+ \sigma_c(n,N)\leq\sigma_c(n,N+1).
+\end{equation}
+We identify the first draw counts at which each fails and determine the
+complete $N=2,3,4$ profiles relevant to \cite[Remark~3.13]{BE}.
+The fixed-sample decay law below gives a structural reason for eventual
+decrease in bin count. These are exact finite-sample
+statements; the fixed-bin asymptotic expansion in
+\cite[Corollary~3.5]{BE} and the first-order profile in
+\cite[Proposition~3.7]{BE} concern different assertions.
+
+The exact finite-sample variance decomposition and the linear--cyclic
+identity of Bani\'c and Elezovi\'c
+\cite[\S3.1, Eq.~(3.2), and Lemma~3.6]{BEP2} also yield the small-sample
+variance values and profiles by specializing their conditional moment sums.
+Here we give direct occupancy proofs, identify the first failures, and
+extract the leading coefficients in the fixed-sample, large-bin regime.
+
+For a nonnegative integer vector $k=(k_1,\ldots,k_n)$ of total $N$, define
+\[
+ w(k)=\frac{N!}{k_1!\cdots k_n!},\qquad
+ T_j(n,N)=\sum_{k_1+\cdots+k_n=N}w(k)\,d^c(k)^j\quad(j=0,1,2).
+\]
+Here $d^c(k)^0=1$, including when $d^c(k)=0$. There are $w(k)$ ordered
+draw histories with count vector $k$, each of probability $n^{-N}$.
+Consequently $T_0(n,N)=n^N$, and
+\begin{equation}\label{eq:variance}
+ v(n,N)=\frac1N\left\{\frac{T_2(n,N)}{n^N}
+                  -\left(\frac{T_1(n,N)}{n^N}\right)^2\right\}.
+\end{equation}
+The identity $|a-b|=a+b-2\min(a,b)$ also gives the useful counting rule
+\begin{equation}\label{eq:overlap}
+ d^c(k)=2N-2\sum_{i=1}^n\min(k_i,k_{i+1}).
+\end{equation}
+
+\section{The first failures in draw count}
+\begin{theorem}\label{thm:small}
+For every integer $n\geq3$,
+\begin{align}
+ v(n,1)&=0,\\
+ v(n,2)&=\frac4n-\frac8{n^2},\\
+ v(n,3)&=\frac8n-\frac{40}{n^2}+\frac{96}{n^3}-\frac{48}{n^4}.
+ \label{eq:three}
+\end{align}
+The two-draw profile is uniquely maximized at $n=4$, whereas the
+three-draw profile is strictly decreasing for $n\geq3$.
+The smallest draw count permitting failure of bin-count monotonicity is
+$N=2$, since
+\[
+ v(3,2)=\frac49<\frac12=v(4,2).
+\]
+The smallest starting draw count permitting failure of sample-size
+monotonicity is $N=3$, since $v(n,2)<v(n,3)$ for every $n\geq3$, but
+\[
+ v(3,4)=\frac{644}{729}<\frac{32}{27}=v(3,3).
+\]
+\end{theorem}
+\begin{proof}
+One draw has constant variation $2$. With two draws, let $I$ indicate
+that the two bins drawn are distinct and adjacent. Then
+$\Pr(I=1)=2/n$ and $d^c=4-2I$, giving the two-draw formula.
+Its real extension has derivative $-4(x-4)/x^3$, so its unique maximum
+on $x\geq3$ is at $x=4$.
+
+Write $H_d$ for the total history weight at variation $d$.
+For three draws and $n\geq4$, the weighted distribution is
+\[
+ H_2=6n,\qquad H_4=6n(n-3),\qquad H_6=n^3-6n^2+12n.
+\]
+Indeed, pattern $(3)$ gives weight $n$ at variation $6$.
+Pattern $(2,1)$ has $2n$ adjacent placements at $4$ and $n(n-3)$
+nonadjacent placements at $6$, each of weight $3$.
+An occupied three-set has two, one or zero induced edges, in respectively
+$n$, $n(n-4)$ and $n(n-4)(n-5)/6$ ways. These counts follow by choosing
+the middle vertex of a length-two path, then an isolated vertex beside
+a chosen edge, then subtracting from $\binom n3$.
+Each such set has weight $6$ and variation $2$, $4$ or $6$.
+For $n=3$, the separate distribution is $H_0=6$, $H_4=18$, $H_6=3$.
+Both cases give
+\[
+ T_1(n,3)=6n^3-12n^2+12n,\qquad
+ T_2(n,3)=36n^3-120n^2+168n.
+\]
+Equation~\eqref{eq:variance} gives \eqref{eq:three}.
+Its derivative is $-8(x^3-10x^2+36x-24)/x^5$.
+Writing $t=x-3\geq0$, the numerator is
+$t(t-\tfrac12)^2+\tfrac{11}{4}t+21>0$, proving strict decrease.
+Moreover,
+\[
+ v(n,3)-v(n,2)=\frac4{n^4}
+ \bigl((n-3)^3+(n-3)^2+3(n-3)+15\bigr)>0.
+\]
+Since $v(n,2)>0=v(n,1)$, no earlier sample-size step decreases.
+The value $v(3,4)$ is computed in Theorem~\ref{thm:reversals}, and
+$v(3,3)-v(3,4)=220/729$.
+\end{proof}
+
+\section{Two further strict reversals}
+\begin{theorem}\label{thm:reversals}
+Both inequalities in \eqref{eq:questions} fail on the stated domain.
+More precisely,
+\[
+ v(3,4)=\frac{644}{729}<\frac{247}{256}=v(4,4),\qquad
+ v(4,5)=\frac{3835}{4096}<\frac{247}{256}=v(4,4).
+\]
+\end{theorem}
+\begin{proof}
+Table~\ref{tab:histograms} gives the total history weight for each value of
+$d^c$. Its entries follow by grouping count vectors by their positive
+counts and multiplying their number by $w(k)$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccrrrrrr}
+\toprule
+$n$&$N$&$d^c=0$&$2$&$4$&$6$&$8$&$10$\\
+\midrule
+3&4&0&36&18&24&3&0\\
+4&4&24&0&168&32&32&0\\
+4&5&0&240&240&440&40&64\\
+\bottomrule
+\end{tabular}
+\caption{Weighted distributions; the row totals are $n^N$.}\label{tab:histograms}
+\end{table}
+
+Here is a full count of the rows. With three bins and four draws, the
+positive-count patterns $(4)$, $(3,1)$, $(2,2)$ and $(2,1,1)$ contribute,
+respectively, weights $3,24,18,36$ at variation $8,6,4,2$.
+All pairs of distinct bins are adjacent in the three-cycle.
+With four bins and four draws, pattern $(4)$ contributes weight $4$ at $8$.
+Pattern $(3,1)$ has eight adjacent placements and four opposite placements,
+each of weight $4$, giving $32$ at $6$ and $16$ at $8$.
+Pattern $(2,2)$ has four adjacent and two opposite placements, each of
+weight $6$, giving $24$ at $4$ and $12$ at $8$.
+The twelve placements of $(2,1,1)$ each have weight $12$ and variation $4$.
+Finally $(1,1,1,1)$ has weight $24$ and variation zero.
+
+For four bins and five draws the complete list is
+\[
+\begin{array}{c|l}
+\text{positive-count pattern}&\text{variation: total weight}\\ \hline
+(5)&10:4\\
+(4,1)&8:40,\quad10:20\\
+(3,2)&6:80,\quad10:40\\
+(3,1,1)&6:240\\
+(2,2,1)&4:240,\quad6:120\\
+(2,1,1,1)&2:240.
+\end{array}
+\]
+For each two-bin pattern there are eight ordered adjacent placements and
+four ordered opposite placements. The twelve placements of $(3,1,1)$
+each have weight $20$. In $(2,2,1)$, adjacent doubled bins give eight
+placements at variation $4$, and opposite doubled bins give four at $6$;
+each has weight $30$. There are four placements of $(2,1,1,1)$, each of
+weight $60$. Equation~\eqref{eq:overlap} determines the stated variations.
+
+The resulting triples $(T_0,T_1,T_2)$ are $(81,312,1488)$,
+$(256,1120,5888)$ and $(1024,5040,29600)$. Substitution into
+\eqref{eq:variance} gives the three values in the theorem. Their strict
+differences are
+\[
+ v(4,4)-v(3,4)=\frac{15199}{186624}>0,\qquad
+ v(4,4)-v(4,5)=\frac{117}{4096}>0.
+\]
+Since square root is strictly increasing on the nonnegative reals, these
+are also strict reversals of the corresponding dispersion inequalities.
+\end{proof}
+
+\section{The complete four-draw profile}
+\begin{theorem}\label{thm:profile}
+For every integer $n\geq3$,
+\begin{equation}\label{eq:profile}
+ v(n,4)=F(n),\qquad
+ F(x)=\frac{12}{x}-\frac{96}{x^2}+\frac{464}{x^3}
+       -\frac{1056}{x^4}+\frac{960}{x^5}-\frac{400}{x^6}.
+\end{equation}
+The unique maximizer of $\sigma_c(n,4)$ over integers $n\geq3$ is $n=4$.
+\end{theorem}
+\begin{proof}
+First suppose $n\geq5$. Write $H_d$ for the total history weight at
+variation $d$. The five partitions of four give
+\begin{equation}\label{eq:hist-polys}
+\begin{array}{c|l}
+d&H_d\\ \hline
+2&24n\\
+4&36n^2-138n\\
+6&12n^3-96n^2+224n\\
+8&n^4-12n^3+60n^2-110n.
+\end{array}
+\end{equation}
+We justify all the terms in this table. Pattern $(4)$ has $n$ placements,
+weight $1$ and variation $8$.
+Pattern $(3,1)$ has $2n$ adjacent placements at $6$, and $n(n-3)$
+nonadjacent placements at $8$, with weight $4$ each.
+Pattern $(2,2)$ has $n$ adjacent placements at $4$, and $n(n-3)/2$
+nonadjacent placements at $8$, with weight $6$ each.
+
+For $(2,1,1)$, the occupied three-set has two, one or zero induced edges.
+There are $n$ three-sets with two edges. There are $n(n-4)$ with one
+edge, obtained by choosing that edge and the third vertex outside its
+endpoints and their two other neighbors. Subtracting these from
+$\binom n3$ leaves $n(n-4)(n-5)/6$ independent three-sets. Any of the
+three occupied vertices can carry the doubled count. By
+\eqref{eq:overlap}, their variations are $4,6,8$, respectively; every
+placement has weight $12$.
+
+For $(1,1,1,1)$, let $r$ be the number of occupied runs around the cycle.
+Each run contributes two boundary edges, so $d^c=2r$. For
+$1\leq r\leq\min(4,n-4)$ the number of occupied four-sets is
+\begin{equation}\label{eq:runs}
+ \frac nr\binom{3}{r-1}\binom{n-5}{r-1}.
+\end{equation}
+Indeed, mark the first vertex of one run ($n$ choices), choose the
+positive lengths of the $r$ occupied runs (a composition of four) and
+the $r$ intervening unoccupied runs (a composition of $n-4$). Each
+unmarked four-set is counted $r$ times. Other values of $r$ contribute
+zero. Multiplication by the history weight $24$ gives contributions
+$24n$, $36n(n-5)$, $12n(n-5)(n-6)$ and
+$n(n-5)(n-6)(n-7)$ at variations $2,4,6,8$.
+Combining the five patterns proves \eqref{eq:hist-polys}.
+
+Summing $dH_d$ and $d^2H_d$ yields
+\begin{align*}
+ T_1(n,4)&=8n^4-24n^3+48n^2-40n,\\
+ T_2(n,4)&=64n^4-336n^3+960n^2-1088n.
+\end{align*}
+The separate $n=3,4$ rows of Table~\ref{tab:histograms} give these same
+two moment formulas at the exceptional cycle sizes. Thus they hold for
+every $n\geq3$. Inserting them into \eqref{eq:variance} proves
+\eqref{eq:profile}.
+
+For $x\geq4$, put $t=x-4\geq0$. Direct differentiation gives
+\[
+ F'(x)=-\frac{12}{x^7}
+ \bigl(t^5+4t^4+20t^3+144t^2+336t+120\bigr)<0.
+\]
+Hence $F$ is strictly decreasing on $[4,\infty)$, while
+Theorem~\ref{thm:reversals} gives $F(3)<F(4)$. This proves the unique
+maximum, also for its nonnegative square root.
+\end{proof}
+
+In particular, $\sigma_c(n,4)$ has a strict interior global maximum.
+Thus the stronger exact mode-free claim discussed in
+\cite[Remark~3.13]{BE} fails, although the asymptotic first-order
+statement in \cite[Proposition~3.7]{BE} is unaffected.
+
+\section{Eventual decrease for every fixed sample size}
+\begin{theorem}\label{thm:sparse}
+For every fixed integer $N\geq2$, there is a polynomial $P_N\in\mathbb Q[q]$
+of degree at most $2N-2$ such that $v(n,N)=P_N(1/n)$ for every integer
+$n\geq4$. As $q\to0$, its first terms are
+\begin{equation}\label{eq:sparse}
+ P_N(q)=4(N-1)q-4(N-1)(3N-4)q^2+O_N(q^3).
+\end{equation}
+Consequently $v(n,N)\to0$ as $n\to\infty$, and both $v(n,N)$ and
+$\sigma_c(n,N)$ are strictly decreasing for all sufficiently large $n$.
+\end{theorem}
+\begin{proof}
+Write $h(a,b)=\min(a,b)$ and $S=\sum_{i=1}^n h(X_i,X_{i+1})$.
+By \eqref{eq:overlap}, $\operatorname{Var}(d^c)=4\operatorname{Var}(S)$.
+For a function $f$ of $r$ nonnegative integer arguments, define the finite
+polynomial
+\[
+ M_{r,N}(f;q)=
+ \sum_{\substack{a_1,\ldots,a_r\geq0\\s=a_1+\cdots+a_r\leq N}}
+ \frac{N!\,f(a_1,\ldots,a_r)}{a_1!\cdots a_r!(N-s)!}
+ q^s(1-rq)^{N-s}.
+\]
+At $q=1/n$, this is the expectation of $f(X_1,\ldots,X_r)$:
+the remaining $n-r$ bins form one category of probability $1-r/n$.
+The usual convention $0^0=1$ covers $n=r$.
+Set
+\begin{align*}
+ A_N&=M_{2,N}(h;q),& B_N&=M_{2,N}(h^2;q),\\
+ C_N&=M_{3,N}\bigl(h(a_1,a_2)h(a_2,a_3);q\bigr),&
+ E_N&=M_{4,N}\bigl(h(a_1,a_2)h(a_3,a_4);q\bigr).
+\end{align*}
+There are $n$ unordered adjacent edge pairs and $n(n-3)/2$ disjoint
+edge pairs, the cyclic multiplicities of \cite[Lemma~2.5]{BE}.
+Thus $\mathbb ES=nA_N$ and
+$\mathbb ES^2=nB_N+2nC_N+n(n-3)E_N$. It follows that
+\begin{equation}\label{eq:local-polynomial}
+ P_N(q)=\frac4N\left\{
+ \frac{B_N+2C_N}{q}+\left(\frac1{q^2}-\frac3q\right)E_N
+ -\frac{A_N^2}{q^2}\right\}.
+\end{equation}
+Each $M_{r,N}$ has degree at most $N$. The functions defining $A_N,B_N$
+vanish unless at least two counts are positive, those defining $C_N$
+unless three are positive, and those defining $E_N$ unless four are
+positive. Hence $A_N,B_N$ are divisible by $q^2$, $C_N$ by $q^3$,
+and $E_N$ by $q^4$; all denominators in
+\eqref{eq:local-polynomial} cancel. Its degree is at most $2N-2$.
+
+Let $(N)_j=N(N-1)\cdots(N-j+1)$, with $(N)_j=0$ for $j>N$.
+The count patterns $(1,1)$ and $(2,1),(1,2)$ give
+\[
+ A_N=B_N=(N)_2q^2-(N)_3q^3+O_N(q^4).
+\]
+Here equality means equality through degree three: expanding the
+$(1,1)$ contribution gives $-2(N)_3q^3$, while $(2,1),(1,2)$
+together give $(N)_3q^3$.
+The all-one patterns likewise give
+$C_N=(N)_3q^3+O_N(q^4)$ and $E_N=(N)_4q^4+O_N(q^5)$.
+Substitution into \eqref{eq:local-polynomial} gives the linear coefficient
+$4(N)_2/N=4(N-1)$ and the quadratic coefficient
+\[
+ \frac4N\bigl((N)_3+(N)_4-(N)_2^2\bigr)
+ =-4(N-1)(3N-4).
+\]
+Finally $P_N(0)=0$ and $P_N'(0)=4(N-1)>0$.
+Continuity makes $P_N'$ positive on some interval $[0,\varepsilon_N]$.
+Since $1/(n+1)<1/n$, this proves eventual strict decrease; taking
+square roots preserves the strict inequality.
+\end{proof}
+
+This is a fixed-$N$, large-$n$ statement, with no threshold asserted
+uniformly in $N$. It compares bin counts rather than sample sizes.
+
+\section*{Verification and supporting materials}
+The Lean declaration
+\texttt{D5.S3.TotalVariation.BanicR312Settlement.result} proves the
+negation of the conjunction in \eqref{eq:questions}, using the bin-count
+reversal at $N=4$. The pinned source is
+\url{https://github.com/the-omega-institute/trureturing/blob/b40e9bda5e0bbf3faa1874047f612e763c63a2b7/D5/S3/TotalVariation/BanicR312Settlement.lean}.
+The low-draw profiles, sample-size reversals, four-draw maximum and
+fixed-sample decay law have the written proofs above.
+The accompanying \texttt{verify.py} compares weighted count-vector
+sums with independently enumerated draw histories and checks the moment,
+local-polynomial and derivative identities. Its explicit finite domains
+are listed in the supporting README and JSON output. The infinite-domain
+conclusions follow from the written occupancy and polynomial arguments,
+not from extrapolating finite checks.
+
+\begin{thebibliography}{9}
+\bibitem{BE}
+N.~Bani\'c and N.~Elezovi\'c,
+\emph{Discrete total variation under the multinomial, Part~5:
+cyclic total variation}, arXiv:2611.14735v1 (2026).
+\url{https://arxiv.org/abs/2611.14735v1}.
+\bibitem{BEP2}
+N.~Bani\'c and N.~Elezovi\'c,
+\emph{Discrete total variation under the multinomial, Part~2:
+variance under the uniform null}, arXiv:2610.17046v1 (2026).
+\url{https://arxiv.org/abs/2610.17046v1}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

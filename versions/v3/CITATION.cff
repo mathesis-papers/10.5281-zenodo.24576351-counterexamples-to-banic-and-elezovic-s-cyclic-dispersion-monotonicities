@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Counterexamples to Banić and Elezović's cyclic-dispersion monotonicities"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-11-27"
+version: "3"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/banic-elezovic-2026-cyclic-dispersion-monotonicities?version=3"
+license: "CC-BY-4.0"

@@ -1,0 +1,15 @@
+{
+  "id": "banic-elezovic-2026-cyclic-dispersion-monotonicities",
+  "revision": 3,
+  "problem_ids": ["banic-elezovic-2026-cyclic-dispersion-monotonicities"],
+  "topic": "The two exact cyclic multinomial dispersion monotonicities in Remark 3.12, and the fixed-sample mode-free claim discussed in Remark 3.13 of arXiv:2611.14735v1.",
+  "title": "Counterexamples to Banić and Elezović's cyclic-dispersion monotonicities",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "The two monotonicities proposed in Remark 3.12 of Banić and Elezović's Discrete total variation under the multinomial, Part 5 (arXiv:2611.14735v1, p. 15) fail, as exact occupancy counts show. The earliest failures in draw count occur at two draws for bin-count monotonicity and at three to four draws for sample-size monotonicity. We give the complete two-, three- and four-draw profiles; both the two- and four-draw profiles have their unique maximum at four bins, answering the mode-free question in Remark 3.13 negatively. For every fixed number N>=2 of draws, the variance per draw is a polynomial in 1/n for n>=4, with first terms 4(N-1)/n-4(N-1)(3N-4)/n^2; hence it is strictly decreasing for all sufficiently large bin counts.",
+  "summary": "The least-draw reversals are v(3,2)=4/9<v(4,2)=1/2 and v(3,4)=644/729<v(3,3)=32/27. The complete two-, three- and four-draw profiles and the fixed-N polynomial establish the exact small-sample modes and eventual decrease as bin count grows.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/b40e9bda5e0bbf3faa1874047f612e763c63a2b7/D5/S3/TotalVariation/BanicR312Settlement.lean"
+}
