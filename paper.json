@@ -31,6 +31,7 @@
     "concept_doi": "10.5281/zenodo.24576351",
     "current_version": 3,
     "doi": "10.5281/zenodo.24576352",
+    "kind": "note",
     "lean_source": {
       "revision": "b40e9bda5e0bbf3faa1874047f612e763c63a2b7",
       "url": "https://github.com/the-omega-institute/trureturing/blob/b40e9bda5e0bbf3faa1874047f612e763c63a2b7/D5/S3/TotalVariation/BanicR312Settlement.lean"
@@ -55,10 +56,12 @@
     "title": "Counterexamples to Banić and Elezović's cyclic-dispersion monotonicities",
     "versions": [
       {
+        "changelog": null,
         "previous_version": null,
         "published_on": "2026-11-27T19:43:51.552650371Z",
         "revision": "3",
-        "version": 3
+        "version": 3,
+        "version_label": null
       }
     ],
     "work": "banic-elezovic-2026-cyclic-dispersion-monotonicities"
